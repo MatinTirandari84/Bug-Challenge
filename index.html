@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>چالش شکارچی باگ - سطح متوسط</title>
+    <style>
+        /* تنظیمات پایه صفحه */
+        body {
+            font-family: 'Tahoma', 'Segoe UI', sans-serif;
+            background-color: #121212; /* پس زمینه خیلی تاریک */
+            color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* کانتینر اصلی */
+        .container {
+            background-color: #1e1e1e;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.2);
+            width: 100%;
+            max-width: 700px; /* کمی عریض‌تر برای کد جدید */
+            border: 3px solid #00ff88;
+        }
+
+        /* عنوان اصلی */
+        h1 {
+            text-align: center;
+            color: #00ff88;
+            text-shadow: 0 0 15px rgba(0, 255, 136, 0.6);
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        /* توضیحات */
+        .description {
+            margin-bottom: 25px;
+            line-height: 1.7;
+            font-size: 1.1em;
+            text-align: center;
+        }
+
+        /* باکس نمایش کد */
+        pre {
+            background-color: #0a0a0a;
+            padding: 25px;
+            border-radius: 10px;
+            overflow-x: auto;
+            border-right: 5px solid #ff0055;
+            box-shadow: inset 0 0 15px rgba(0,0,0,0.7);
+            direction: ltr;
+            text-align: left;
+            margin-bottom: 35px;
+        }
+        code {
+            font-family: 'Fira Code', 'Courier New', monospace;
+            color: #d4d4d4;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+        /* رنگ‌بندی سینتکس کد */
+        .comment { color: #6a9955; font-style: italic; }
+        .keyword { color: #c586c0; font-weight: bold; }
+        .function { color: #dcdcaa; }
+        .string { color: #ce9178; }
+        .alert { color: #ff0055; font-weight: bold; }
+
+        /* استایل فرم */
+        label {
+            display: block;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            color: #00ff88;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 15px;
+            background-color: #2d2d2d;
+            border: 2px solid #444;
+            border-radius: 8px;
+            color: white;
+            box-sizing: border-box;
+            font-family: inherit;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+        input[type="text"]:focus, textarea:focus {
+            outline: none;
+            border-color: #00ff88;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+        
+        /* دکمه ارسال */
+        button {
+            width: 100%;
+            padding: 18px;
+            margin-top: 35px;
+            background-color: #00ff88;
+            border: none;
+            border-radius: 8px;
+            color: #121212;
+            font-weight: 900;
+            font-size: 1.3em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4);
+        }
+        button:hover {
+            background-color: #00cc6a;
+            box-shadow: 0 8px 20px rgba(0, 255, 136, 0.6);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>👾 چالش کد هفته (متوسط) 👾</h1>
+        <p class="description">این کد پایتون به نظر ساده می‌رسد، اما خروجی آن چیزی نیست که انتظار داریم. رفتار عجیب آن را تحلیل کنید، دلیل این "باگ منطقی" را بیابید و راه‌حل خود را ارسال کنید.</p>
+
+        <pre><code><span class="comment"># --- چالش پایتون این هفته (سطح متوسط) ---</span>
+
+<span class="keyword">def</span> <span class="function">add_student</span>(student_name, class_list=[]):
+    <span class="comment">"""
+    نام دانش‌آموز را به لیست کلاس اضافه می‌کند.
+    اگر لیستی داده نشود، قرار است یک لیست جدید بسازد.
+    """</span>
+    <span class="comment"># 🚨 BUG ALERT: یک مشکل منطقی در استفاده از</span>
+    <span class="comment"># آرگومان پیش‌فرض (default argument) در خط تعریف تابع وجود دارد.</span>
+    
+    class_list.append(student_name)
+    <span class="keyword">return</span> class_list
+
+<span class="comment"># --- تست کد ---</span>
+<span class="function">print</span>(<span class="string">"--- ایجاد کلاس A ---"</span>)
+class_a = <span class="function">add_student</span>(<span class="string">"علی"</span>)
+<span class="function">print</span>(<span class="string">"انتظار داریم: ['علی']"</span>)
+<span class="function">print</span>(<span class="string">"خروجی واقعی:"</span>, class_a)
+
+<span class="function">print</span>(<span class="string">"\n--- ایجاد کلاس B (مستقل از A) ---"</span>)
+<span class="comment"># ما لیست قبلی را ندادیم، پس باید یک لیست جدید خالی ساخته شود</span>
+class_b = <span class="function">add_student</span>(<span class="string">"رضا"</span>)
+<span class="function">print</span>(<span class="string">"انتظار داریم: ['رضا']"</span>)
+<span class="comment"># ولی چرا خروجی زیر را می‌گیریم؟! باگ اینجاست:</span>
+<span class="function">print</span>(<span class="alert">"خروجی واقعی:"</span>, class_b)
+        </code></pre>
+
+        <form action="https://formspree.io/f/xvgyoyyq" method="POST">
+            
+            <label for="name">نام و نام خانوادگی (یا نام مستعار):</label>
+            <input type="text" id="name" name="name" required placeholder="مثال: سارا محمدی">
+
+            <label for="solution">توضیح باگ و راه‌حل پیشنهادی شما:</label>
+            <textarea id="solution" name="solution" rows="6" required placeholder="باگ مربوط به استفاده از لیست (که Mutable است) به عنوان آرگومان پیش‌فرض است. پایتون این لیست را فقط یک بار هنگام تعریف تابع می‌سازد و در فراخوانی‌های بعدی همان را استفاده می‌کند. راه حل این است که..."></textarea>
+
+            <button type="submit">🚀 ارسال پاسخ نهایی</button>
+        </form>
+    </div>
+
+</body>
+</html>
